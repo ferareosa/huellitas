@@ -34,6 +34,15 @@ npm run dev
 
 Your application will be available at `http://localhost:5173`.
 
+### Cargar datos de ejemplo en Algolia
+
+Si necesitas popular el índice `huellitas_pets` con datos demo:
+
+1. Configura `ALGOLIA_APP_ID`, `ALGOLIA_API_KEY` y `ALGOLIA_INDEX_NAME` en tu `.env`.
+2. Ejecuta `npm run seed:algolia` para descargar el dataset público (por default usa `contacts/contacts.json` del repositorio oficial de Algolia) y guardarlo en tu índice.
+
+Si prefieres otra fuente, redefine `ALGOLIA_SAMPLE_DATASET_URL`. El script acepta JSON estándar o archivos JSON-L (línea por línea).
+
 ## Building for Production
 
 Create a production build:
