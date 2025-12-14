@@ -1,96 +1,70 @@
-# Welcome to React Router!
+https://huellitas-pearl.vercel.app/
 
-A modern, production-ready template for building full-stack React applications using React Router.
+# Huellitas · APX School Project
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+Huellitas es un proyecto desarrollado para la comunidad de **APX School** con la misión de acelerar la búsqueda de mascotas perdidas y facilitar procesos de adopción responsables. La plataforma integra un flujo completo: autenticación segura, carga de reportes georreferenciados, difusión mediante Algolia y un panel personal donde cada estudiante/usuario puede gestionar sus publicaciones.
 
-## Features
+## ¿De qué se trata el proyecto?
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
+- **Red colaborativa**: Los usuarios autenticados reportan mascotas perdidas o en adopción, adjuntan fotos, ubicación aproximada y datos de contacto.
+- **Mapa y contexto**: Cada reporte incluye coordenadas (capturadas desde Leaflet) para visualizar el último avistamiento.
+- **Descubrimiento rápido**: El landing muestra un carrusel con los avisos más recientes y un mosaico filtrable que permite buscar por especie, estado, ciudad o texto libre.
+- **Gestión personal**: El módulo `/mis-publicaciones` se alimenta de Supabase y permite editar o eliminar los reportes creados por el propio usuario.
 
-## Getting Started
+Este flujo cubre los objetivos académicos de APX School: practicar SSR con React Router, manejar loaders/actions del servidor, integrar proveedores externos y aplicar buenas prácticas de UI/UX con Tailwind.
 
-### Installation
+## Stack Técnico y propósito
 
-Install the dependencies:
+| Tecnología                  | Uso principal                                                                                                                       |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| **React Router 7 (SSR)**    | Define rutas declarativas, loaders/actions server-side y renderizado híbrido.                                                       |
+| **Vite**                    | Dev server con HMR y bundler para el cliente.                                                                                       |
+| **TypeScript**              | Tipado estricto en componentes, loaders y servicios.                                                                                |
+| **Tailwind CSS**            | Estilado basado en utilidades para el layout completo (landing, formularios, paneles).                                              |
+| **Supabase**                | Autenticación (incluyendo OAuth), almacenamiento de sesiones y tabla `user_publications` para auditar los reportes de cada usuario. |
+| **Algolia**                 | Índice `huellitas_pets` donde se almacenan los avisos; provee búsqueda instantánea y ordenamiento por frescura.                     |
+| **Leaflet + React Leaflet** | Selector de ubicación en el formulario de publicación, incluyendo geolocalización inicial.                                          |
 
-```bash
-npm install
-```
+## Configuración rápida
 
-### Development
+1. Clonar el repositorio y crear un `.env` con:
+   ```
+   VITE_SUPABASE_URL=
+   VITE_SUPABASE_ANON_KEY=
+   VITE_ALGOLIA_APP_ID=
+   VITE_ALGOLIA_SEARCH_KEY=
+   VITE_ALGOLIA_INDEX_NAME=huellitas_pets
+   ```
+2. Instalar dependencias:
+   ```bash
+   npm install
+   ```
+3. Levantar el entorno local (SSR + HMR):
+   ```bash
+   npm run dev
+   ```
+   La app queda disponible en `http://localhost:3000`.
 
-Start the development server with HMR:
+## Semillas y datos de ejemplo
 
-```bash
-npm run dev
-```
-
-Your application will be available at `http://localhost:5173`.
-
-### Cargar datos de ejemplo en Algolia
-
-Si necesitas popular el índice `huellitas_pets` con datos demo:
-
-1. Configura `ALGOLIA_APP_ID`, `ALGOLIA_API_KEY` y `ALGOLIA_INDEX_NAME` en tu `.env`.
-2. Ejecuta `npm run seed:algolia` para descargar el dataset público (por default usa `contacts/contacts.json` del repositorio oficial de Algolia) y guardarlo en tu índice.
-
-Si prefieres otra fuente, redefine `ALGOLIA_SAMPLE_DATASET_URL`. El script acepta JSON estándar o archivos JSON-L (línea por línea).
-
-## Building for Production
-
-Create a production build:
-
-```bash
-npm run build
-```
-
-## Deployment
-
-### Docker Deployment
-
-To build and run using Docker:
+Para popular Algolia con registros demo:
 
 ```bash
-docker build -t my-app .
-
-# Run the container
-docker run -p 3000:3000 my-app
+npm run seed:algolia
 ```
 
-The containerized application can be deployed to any platform that supports Docker, including:
+El script usa `ALGOLIA_SAMPLE_DATASET_URL` (por defecto el dataset público de contactos) y vuelca la información al índice definido en tu `.env`.
 
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
+## Builds y despliegue
 
-### DIY Deployment
+- **Build de producción**: `npm run build` genera `build/client` (assets estáticos) y `build/server` (bundle SSR).
+- **Docker**: `docker build -t huellitas .` y luego `docker run -p 3000:3000 huellitas` para probar la versión productiva local.
+- **Vercel u otro hosting**: deployea el resultado de `npm run build` respetando las variables de entorno y, si usas funciones serverless, apunta al archivo `build/server/index.js` como entrypoint.
 
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
+## Notas finales
 
-Make sure to deploy the output of `npm run build`
+- Asegúrate de definir la **Site URL** correcta en Supabase (tu dominio de Vercel) y agrega `http://localhost:3000` como redirect adicional para pruebas locales.
+- Ejecuta `npm run typecheck` antes de cada commit importante para garantizar que los loaders/actions siguen alineados con los tipos generados.
+- El panel personal depende de la tabla `user_publications` en Supabase; revisa el README interno de APX School para las migraciones sugeridas.
 
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
-
----
-
-Built with ❤️ using React Router.
+Construido por la comunidad de APX School, con ❤️ y React Router.
